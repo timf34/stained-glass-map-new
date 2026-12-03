@@ -1,0 +1,34 @@
+name: St Muredach’s Cathedral
+coordinates:
+  - 54.1129
+  - -9.1505
+address: Ballina, Co Mayo
+county: Mayo
+google_maps_link: https://www.google.com/maps/search/?api=1&query=54.1129%2C-9.1505
+description: null
+sources:
+  - label: Ballina Parish
+    url: https://ballinaparish.org/the-stained-glass-windows-of-saint-muredachs-cathedral/
+  - label: National Inventory of Architectural Heritage
+    url: >-
+      https://www.buildingsofireland.ie/buildings-search/building/31204113/saint-muredachs-catholic-cathedral-cathedral-road-abbeyhalfquarter-ballina-originally-ardnaree-co-mayo
+windows:
+  - title: Irish saints in the east window
+    artist: mayer-and-co
+    year: null
+    description: >-
+      Behind the high altar, the Irish saints stand in two rows. Patrick and Brigid appear in the upper
+      row, with Muredach, the cathedral’s patron, below.
+    images:
+      - url: /images/researched/ballina-irish-saints.webp
+        alt: >-
+          Four lancets behind the altar show two rows of standing saints beneath a dark canopy of
+          tracery.
+        credit: Andreas F. Borchert
+        license: CC BY-SA 4.0
+        license_url: https://creativecommons.org/licenses/by-sa/4.0/
+        source_url: >-
+          https://commons.wikimedia.org/wiki/File:Ballina_St._Muredach%27s_Cathedral_East_Window_Irish_Saints_2013_09_14.jpg
+        original_url: >-
+          https://upload.wikimedia.org/wikipedia/commons/8/88/Ballina_St._Muredach%27s_Cathedral_East_Window_Irish_Saints_2013_09_14.jpg
+        caption: Resized proportionally and converted to WebP. Full composition retained.

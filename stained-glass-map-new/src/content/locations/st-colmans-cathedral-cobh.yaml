@@ -1,0 +1,34 @@
+name: St Colman’s Cathedral
+coordinates:
+  - 51.8515
+  - -8.2936
+address: Cobh, Co Cork
+county: Cork
+google_maps_link: https://www.google.com/maps/search/?api=1&query=51.8515%2C-8.2936
+description: null
+sources:
+  - label: Irish Architectural Archive
+    url: https://www.dia.ie/works/view/433/building
+  - label: National Inventory of Architectural Heritage
+    url: >-
+      https://www.buildingsofireland.ie/buildings-search/building/20827192/saint-colmans-catholic-cathedral-cathedral-place-kilgarvan-cobh-cork
+windows:
+  - title: West rose window
+    artist: john-hardman-and-co
+    year: null
+    description: >-
+      Small figures circle the central opening in rings of blue glass. The Irish Architectural Archive
+      attributes the west rose to John Hardman & Co. and dates the glass to 1898–99.
+    images:
+      - url: /images/researched/cobh-west-rose.webp
+        alt: >-
+          Circular blue rose window with jewel-like petals radiating from the centre and small figural
+          scenes around the rim.
+        credit: Zairon
+        license: CC BY 4.0
+        license_url: https://creativecommons.org/licenses/by/4.0/
+        source_url: >-
+          https://commons.wikimedia.org/wiki/File:Cobh_Cathedral_St._Colman_Interior_Nave_Western_Rose_Window_1.jpg
+        original_url: >-
+          https://upload.wikimedia.org/wikipedia/commons/4/43/Cobh_Cathedral_St._Colman_Interior_Nave_Western_Rose_Window_1.jpg
+        caption: Resized proportionally and converted to WebP. Full composition retained.

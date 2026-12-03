@@ -1,0 +1,28 @@
+name: Black Abbey
+coordinates:
+  - 52.653917
+  - -7.257444
+address: Kilkenny, Co Kilkenny
+county: Kilkenny
+google_maps_link: https://www.google.com/maps/search/?api=1&query=52.653917%2C-7.257444
+description: null
+sources:
+  - label: Irish Dominicans
+    url: https://dominicans.ie/mystery-in-sacred-glass/
+windows:
+  - title: The Rosary Window
+    artist: mayer-and-co
+    year: 1892
+    description: >-
+      Five tall lights fill the south transept. Mayer & Co. of Munich glazed them in 1892 with scenes
+      from the mysteries of the Rosary.
+    images:
+      - url: /images/researched/kilkenny-rosary.webp
+        alt: Five red, gold and blue lights rise into pointed tracery above rows of Rosary scenes.
+        credit: Andreas F. Borchert
+        license: CC BY-SA 4.0
+        license_url: https://creativecommons.org/licenses/by-sa/4.0/
+        source_url: https://commons.wikimedia.org/wiki/File:Kilkenny_Black_Abbey_Rosary_Window_2007_08_29.jpg
+        original_url: >-
+          https://upload.wikimedia.org/wikipedia/commons/8/87/Kilkenny_Black_Abbey_Rosary_Window_2007_08_29.jpg
+        caption: Resized proportionally and converted to WebP. Full composition retained.

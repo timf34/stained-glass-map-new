@@ -1,0 +1,33 @@
+name: St John the Evangelist
+coordinates:
+  - 54.37691
+  - -6.3598
+address: Gilford, Northern Ireland
+county: Down
+google_maps_link: https://www.google.com/maps/search/?api=1&query=54.37691%2C-6.3598
+description: null
+sources:
+  - label: Lucy Costigan · Gilford windows
+    url: https://www.harryclarke.net/gilford_home
+  - label: Lucy Costigan · the Lourdes window
+    url: https://www.harryclarke.net/gilford_lady
+windows:
+  - title: Our Lady of Lourdes and St Bernadette
+    artist: clarke-studios
+    year: null
+    description: >-
+      Bernadette kneels before Mary in a tall blue lancet. Lucy Costigan attributes the work to the
+      Clarke studios with Harry Clarke’s involvement. Her Gilford overview dates it to about 1929.
+    images:
+      - url: /images/researched/gilford-lourdes.webp
+        alt: >-
+          Mary, in blue and white, stands above a kneeling Bernadette in a narrow lancet edged with
+          flowers.
+        credit: NateBergin
+        license: CC BY 4.0
+        license_url: https://creativecommons.org/licenses/by/4.0/
+        source_url: >-
+          https://commons.wikimedia.org/wiki/File:01_Our_Lady_of_Lourdes_and_St._Bernadette,_Harry_Clarke,_St._John_the_Evangelist,_Gilford,_Stained_Glass_Window.png
+        original_url: >-
+          https://upload.wikimedia.org/wikipedia/commons/f/f3/01_Our_Lady_of_Lourdes_and_St._Bernadette%2C_Harry_Clarke%2C_St._John_the_Evangelist%2C_Gilford%2C_Stained_Glass_Window.png
+        caption: Resized proportionally and converted to WebP. Full composition retained.

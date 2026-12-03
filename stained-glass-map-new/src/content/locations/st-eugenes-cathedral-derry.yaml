@@ -1,0 +1,39 @@
+name: St Eugene’s Cathedral
+coordinates:
+  - 54.999958
+  - -7.32846
+address: Derry, Northern Ireland
+county: Derry
+google_maps_link: https://www.google.com/maps/search/?api=1&query=54.999958%2C-7.32846
+description: null
+sources:
+  - label: St Eugene’s Cathedral
+    url: https://www.steugenescathedral.com/theinterior.htm
+windows:
+  - title: Bishop Kelly Memorial Window
+    artist: mayer-and-co
+    year: 1891
+    description: >-
+      Seven lights tell the life of Christ, with a row of Irish saints below. The cathedral dates the
+      stained glass to 1891. The second photograph shows the lower row up close.
+    images:
+      - url: /images/researched/derry-bishop-kelly.webp
+        alt: Full east window with seven tall lights beneath pointed tracery in the chancel.
+        credit: Andreas F. Borchert
+        license: CC BY-SA 4.0
+        license_url: https://creativecommons.org/licenses/by-sa/4.0/
+        source_url: >-
+          https://commons.wikimedia.org/wiki/File:Derry_St._Eugene%27s_Cathedral_Chancel_East_Window_2013_09_17.jpg
+        original_url: >-
+          https://upload.wikimedia.org/wikipedia/commons/e/ed/Derry_St._Eugene%27s_Cathedral_Chancel_East_Window_2013_09_17.jpg
+        caption: Resized proportionally and converted to WebP. Full composition retained.
+      - url: /images/researched/derry-bishop-kelly-saints.webp
+        alt: A close view of seven Irish saints in the lower row, each in a separate light.
+        credit: Andreas F. Borchert
+        license: CC BY-SA 4.0
+        license_url: https://creativecommons.org/licenses/by-sa/4.0/
+        source_url: >-
+          https://commons.wikimedia.org/wiki/File:Derry_St._Eugene%27s_Cathedral_Chancel_East_Window_Lower_Panels_2013_09_17.jpg
+        original_url: >-
+          https://upload.wikimedia.org/wikipedia/commons/3/39/Derry_St._Eugene%27s_Cathedral_Chancel_East_Window_Lower_Panels_2013_09_17.jpg
+        caption: Resized proportionally and converted to WebP. Full composition retained.
