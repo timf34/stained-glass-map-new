@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>St. Rita · Window light study</title>
+<style>
+*{box-sizing:border-box}
+html{background:#f3efe7;color:#342f28;font-family:system-ui,sans-serif}
+body{max-width:1600px;margin:0 auto;padding:clamp(12px,2.3vw,40px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #c7bdac;padding-bottom:18px}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0}
+h1{font-size:clamp(25px,3vw,42px)}
+h2{font-size:clamp(20px,2vw,29px);padding:12px 0}
+main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,1.6vw,26px)}
+figure{margin:0;min-width:0}
+.stage{position:relative;aspect-ratio:8/5.4;background:#060606;overflow:hidden;border-radius:4px}
+canvas{width:100%;height:100%;display:block}
+.glass{position:absolute;object-fit:contain}
+footer{font-size:13px;color:#675e50;margin-top:16px}
+footer p{margin:0;line-height:1.6}
+a{color:inherit;text-underline-offset:3px}
+button{background:transparent;color:inherit;border:1px solid #b8aa96;border-radius:4px;padding:8px 12px;font:inherit;cursor:pointer}
+@media(max-width:530px){body{padding:10px}header{gap:8px;padding-bottom:10px}button{font-size:12px}main{gap:6px}h2{font-size:17px}}
+</style>
+<header><h1 id="title">St. Rita · Donnybrook</h1><button id="choose">Try another photograph…</button><input hidden type="file" accept="image/*" id="pick"></header>
+<main>
+ <figure><h2>Subtle</h2><div class="stage"><canvas aria-hidden="true"></canvas><img class="glass" alt="St. Rita in the left-hand light of the Donnybrook window"></div></figure>
+ <figure><h2>Colourful</h2><div class="stage"><canvas aria-hidden="true"></canvas><img class="glass" alt="The same window with stronger coloured rays"></div></figure>
+</main>
+<footer><p id="credit">Church of the Sacred Heart, Dublin · Photograph by <a href="https://commons.wikimedia.org/wiki/File:Harry_Clarke_William_McBride_Window,_St._Rita,_St._Bernard,_Mary_Magdalene_Stained_Glass,_Church_of_the_Sacred_Heart_Donnybrook,_Dublin.png">NateBergin</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><p id="status" role="status"></p></footer>
+<script type="module">
+import {windowPlacement, projectLight, exposeLight, outerMatte} from './project-light.mjs';
+const stages = [...document.querySelectorAll('.stage')];
+const width = 400, height = 270;
+const settings = [.25, .90];
+async function displayPhoto(url, name) {
+  const photo = new Image();
+  photo.src = url;
+  await photo.decode();
+  const aspect = photo.naturalWidth / photo.naturalHeight;
+  const thumb = document.createElement('canvas');
+  thumb.width = Math.max(1, Math.round(112 * Math.min(1, aspect)));
+  thumb.height = Math.max(1, Math.round(112 * Math.min(1, 1/aspect)));
+  const ctx = thumb.getContext('2d', {willReadFrequently:true});
+  ctx.drawImage(photo, 0, 0, thumb.width, thumb.height);
+  const source = ctx.getImageData(0, 0, thumb.width, thumb.height);
+  const picture = windowPlacement(width, height, aspect);
+  const light = projectLight({data:source.data,width:source.width,height:source.height,channels:4},width,height,picture);
+  const maskCanvas = document.createElement('canvas');
+  maskCanvas.width=Math.max(1, Math.round(390*Math.min(1,aspect)));
+  maskCanvas.height=Math.max(1, Math.round(390*Math.min(1,1/aspect)));
+  const maskCtx=maskCanvas.getContext('2d',{willReadFrequently:true});
+  maskCtx.drawImage(photo,0,0,maskCanvas.width,maskCanvas.height);
+  const pixels=maskCtx.getImageData(0,0,maskCanvas.width,maskCanvas.height);
+  const mask=outerMatte({data:pixels.data,width:pixels.width,height:pixels.height,channels:4});
+  for(let i=0; i<mask.length;i++)pixels.data[i*4+3]=mask[i];
+  maskCtx.putImageData(pixels,0,0);
+  const maskUrl='url('+maskCanvas.toDataURL()+')';
+  stages.forEach((stage,index)=>{
+    const canvas = stage.querySelector('canvas');
+    canvas.width = width; canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    const image = ctx.createImageData(width,height);
+    const rgb = exposeLight(light,width,height,settings[index]);
+    for(let i=0; i<width*height; i++){
+      image.data.set(rgb.subarray(i*3,i*3+3),i*4); image.data[i*4+3]=255;
+    }
+    ctx.putImageData(image,0,0);
+    const glass = stage.querySelector('img');
+    Object.assign(glass.style,{left:picture.x/width*100+'%',top:picture.y/height*100+'%',width:picture.width/width*100+'%',height:picture.height/height*100+'%'});
+    glass.style.maskImage=maskUrl; glass.style.maskSize='100% 100%';
+    glass.src=url;
+    if(name) glass.alt=name;
+  });
+  document.querySelector('#status').textContent='';
+  if(name){
+    document.querySelector('#title').textContent=name;
+    document.querySelector('#credit').textContent='Local photograph';
+  }
+}
+const input = document.querySelector('#pick');
+document.querySelector('#choose').onclick=()=>input.click();
+let previous;
+input.onchange=async()=>{
+ const file=input.files[0];
+ if(!file)return;
+ const url=URL.createObjectURL(file);
+ try{
+   await displayPhoto(url,file.name);
+   if(previous)URL.revokeObjectURL(previous);
+   previous=url;
+ }catch{
+   URL.revokeObjectURL(url);
+   document.querySelector('#status').textContent='This image could not be opened. Try a JPEG, PNG or WebP photograph.';
+ }
+};
+await displayPhoto('../../stained-glass-map-new/public/images/researched/donnybrook-st-rita.webp');
+</script>
+</html>
