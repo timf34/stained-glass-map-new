@@ -1,42 +1,107 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>St. Rita · Window light study</title>
+<title>Window light study · Stained Glass Map</title>
 <style>
-*{box-sizing:border-box}
-html{background:#f3efe7;color:#342f28;font-family:system-ui,sans-serif}
-body{max-width:1600px;margin:0 auto;padding:clamp(12px,2.3vw,40px)}
-header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-header{border-bottom:1px solid #c7bdac;padding-bottom:18px}
-h1,h2{font-family:Georgia,serif;font-weight:400;margin:0}
-h1{font-size:clamp(25px,3vw,42px)}
-h2{font-size:clamp(20px,2vw,29px);padding:12px 0}
-main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,1.6vw,26px)}
-figure{margin:0;min-width:0}
-.stage{position:relative;aspect-ratio:8/5.4;background:#060606;overflow:hidden;border-radius:4px}
-canvas{width:100%;height:100%;display:block}
-.glass{position:absolute;object-fit:contain}
-footer{font-size:13px;color:#675e50;margin-top:16px}
-footer p{margin:0;line-height:1.6}
-a{color:inherit;text-underline-offset:3px}
-button{background:transparent;color:inherit;border:1px solid #b8aa96;border-radius:4px;padding:8px 12px;font:inherit;cursor:pointer}
-@media(max-width:530px){body{padding:10px}header{gap:8px;padding-bottom:10px}button{font-size:12px}main{gap:6px}h2{font-size:17px}}
+* { box-sizing: border-box }
+html { background: #f4f0e7; color: #322b23; font-family: system-ui, sans-serif }
+body { max-width: 1680px; margin: 0 auto; padding: clamp(14px, 2.2vw, 38px); }
+header,.work,.controls,footer,.navrow { display:flex; align-items:center; gap:14px }
+header,.work { justify-content:space-between }
+header { padding-bottom:14px; border-bottom:1px solid #cfc6b7 }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { font:normal 1rem Georgia,serif }
+h1 { font-size:clamp(22px, 2vw, 30px) }
+h2 { font-size:clamp(25px, 3.0vw, 44px); line-height:1.09; }
+h3 { font-size:clamp(18px, 1.6vw, 24px); padding:8px 0 }
+nav { margin:16px 0 19px }
+nav .strip { display:flex; gap:6px; overflow-x:auto; padding:3px; scrollbar-width:thin; }
+button { cursor:pointer; font:inherit; color:inherit; background:transparent; border:1px solid #bdb3a2; border-radius:5px; }
+button:focus-visible, a:focus-visible { outline: 3px solid #21645f; outline-offset:2px }
+button:hover { border-color:#5d5042 }
+#choose { padding:7px 12px; font-size:13px; }
+.thumb { padding:3px; flex:0 0 clamp(42px, 5.6vw, 74px); height:clamp(48px, 4.7vw, 65px); border:2px solid transparent }
+.thumb[aria-pressed=true] { border-color:#80611c }
+.thumb img { width:100%; height:100%; object-fit:cover; background:#141210; display:block; border-radius:2px }
+.work { min-height:73px; margin:0 0 5px }
+#location { margin-top:5px; color:#65594b; font-size:14px }
+.controls { gap:8px; flex-shrink:0; font-size:13px }
+.controls button { width:38px; height:38px; font-size:21px }
+#position { min-width:43px; text-align:center; font-variant-numeric:tabular-nums }
+main { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(6px,1vw,16px) }
+figure { margin:0; min-width:0 }
+.stage { position:relative; aspect-ratio:8/5.4; background:#060606; overflow:hidden; border-radius:4px }
+canvas { width:100%; height:100%; display:block }
+.glass { position:absolute; object-fit:contain }
+footer { justify-content:space-between; flex-wrap:wrap; font-size:13px; color:#615647; margin-top:14px }
+a { color:inherit; text-underline-offset:3px }
+.mobile-modes { display:none }
+@media(max-width:760px) {
+  .mobile-modes { display:flex; gap:3px; margin:16px 0 8px; }
+  .mobile-modes button { padding:9px 12px; flex:1; font-size:14px }
+  .mobile-modes button[aria-pressed=true] { background:#372f25; color:#fffaf0; border-color:#372f25; }
+  main { display:block }
+  figure h3, figure:not(.active) { display:none }
+  .work { gap:8px; align-items:flex-start }
+  .controls { gap:3px; }
+  .controls button { width:32px; height:35px }
+  nav { margin:12px 0 14px }
+  #location { font-size:13px; }
+}
 </style>
-<header><h1 id="title">St. Rita · Donnybrook</h1><button id="choose">Try another photograph…</button><input hidden type="file" accept="image/*" id="pick"></header>
+</head>
+<body>
+<header><h1>Window light study</h1><button id="choose">Try your own photo…</button><input hidden type="file" accept="image/*" id="pick"></header>
+<nav aria-label="Choose a window"><div id="strip" class="strip"></div></nav>
+<section class="work" aria-label="Current window">
+<div aria-live="polite"><h2 id="title"></h2><p id="location"></p></div>
+<div class="controls"><button id="prev" aria-label="Previous photograph">‹</button><span id="position"></span><button id="next" aria-label="Next photograph">›</button></div>
+</section>
+<div class="mobile-modes" role="group" aria-label="Light strength"><button aria-pressed="false">Subtle</button><button aria-pressed="true">Midpoint</button><button aria-pressed="false">Colourful</button></div>
 <main>
- <figure><h2>Subtle</h2><div class="stage"><canvas aria-hidden="true"></canvas><img class="glass" alt="St. Rita in the left-hand light of the Donnybrook window"></div></figure>
- <figure><h2>Colourful</h2><div class="stage"><canvas aria-hidden="true"></canvas><img class="glass" alt="The same window with stronger coloured rays"></div></figure>
+ <figure><h3>Subtle</h3><div class="stage"><canvas aria-hidden="true"></canvas><img class="glass" alt=""></div></figure>
+ <figure class="active"><h3>Midpoint</h3><div class="stage"><canvas aria-hidden="true"></canvas><img class="glass" alt=""></div></figure>
+ <figure><h3>Colourful</h3><div class="stage"><canvas aria-hidden="true"></canvas><img class="glass" alt=""></div></figure>
 </main>
-<footer><p id="credit">Church of the Sacred Heart, Dublin · Photograph by <a href="https://commons.wikimedia.org/wiki/File:Harry_Clarke_William_McBride_Window,_St._Rita,_St._Bernard,_Mary_Magdalene_Stained_Glass,_Church_of_the_Sacred_Heart_Donnybrook,_Dublin.png">NateBergin</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><p id="status" role="status"></p></footer>
+<footer><p id="credit"></p><p id="status" role="status"></p></footer>
 <script type="module">
-import {windowPlacement, projectLight, exposeLight, outerMatte} from './project-light.mjs';
+import {windowPlacement, projectLight, exposeLight, outerMatte} from '../../stained-glass-map-new/scripts/project-light.mjs';
+import {catalogue} from './catalogue.mjs';
 const stages = [...document.querySelectorAll('.stage')];
 const width = 400, height = 270;
-const settings = [.25, .90];
-async function displayPhoto(url, name) {
+const settings = [.25, (.25 + .90) / 2, .90];
+const strip = document.querySelector('#strip');
+const status = document.querySelector('#status');
+const count = catalogue.length;
+let active = -1;
+let requested = 0;
+let ticket = 0;
+let currentLocalUrl;
+
+function sourceLink(text, url) {
+  const link = document.createElement('a');
+  link.textContent = text;
+  link.href = url;
+  return link;
+}
+
+async function displayPhoto(entry, index) {
+  const request = ++ticket;
+  const url = entry.url;
   const photo = new Image();
+  status.textContent = 'Loading photograph…';
   photo.src = url;
-  await photo.decode();
+  try {
+    await photo.decode();
+  } catch {
+    if (request === ticket) {
+      status.textContent = 'This photograph could not be opened. Choose another image.';
+      requested = Math.max(0, active);
+    }
+    return false;
+  }
+  if (request !== ticket) return false;
   const aspect = photo.naturalWidth / photo.naturalHeight;
   const thumb = document.createElement('canvas');
   thumb.width = Math.max(1, Math.round(112 * Math.min(1, aspect)));
@@ -54,6 +119,7 @@ async function displayPhoto(url, name) {
   const pixels=maskCtx.getImageData(0,0,maskCanvas.width,maskCanvas.height);
   const mask=outerMatte({data:pixels.data,width:pixels.width,height:pixels.height,channels:4});
   for(let i=0; i<mask.length;i++)pixels.data[i*4+3]=mask[i];
+  for(let i=0; i<pixels.data.length; i+=4){pixels.data[i]=255; pixels.data[i+1]=255; pixels.data[i+2]=255;}
   maskCtx.putImageData(pixels,0,0);
   const maskUrl='url('+maskCanvas.toDataURL()+')';
   stages.forEach((stage,index)=>{
@@ -70,30 +136,70 @@ async function displayPhoto(url, name) {
     Object.assign(glass.style,{left:picture.x/width*100+'%',top:picture.y/height*100+'%',width:picture.width/width*100+'%',height:picture.height/height*100+'%'});
     glass.style.maskImage=maskUrl; glass.style.maskSize='100% 100%';
     glass.src=url;
-    if(name) glass.alt=name;
+    glass.alt=entry.alt;
   });
-  document.querySelector('#status').textContent='';
-  if(name){
-    document.querySelector('#title').textContent=name;
-    document.querySelector('#credit').textContent='Local photograph';
+
+  document.querySelector('#title').textContent = entry.title;
+  document.querySelector('#location').textContent = entry.location || '';
+  document.querySelector('#position').textContent = index < 0 ? 'Local' : (index + 1) + ' / ' + count;
+  const credit = document.querySelector('#credit');
+  if (entry.source) {
+    credit.replaceChildren('Photograph by ',sourceLink(entry.credit, entry.source),' · ',sourceLink(entry.license, entry.licenseUrl));
+  } else {
+    credit.textContent = 'Local photograph';
   }
+  active = index;
+  for (const [i, button] of [...strip.children].entries()) {
+    button.setAttribute('aria-pressed',String(i === index));
+  }
+  if (index >= 0) {
+    const b = strip.children[index];
+    if (b.offsetLeft < strip.scrollLeft || b.offsetLeft + b.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+      b.scrollIntoView({block:'nearest',inline:'center'});
+    }
+  }
+  if (currentLocalUrl && currentLocalUrl !== url) URL.revokeObjectURL(currentLocalUrl);
+  currentLocalUrl = index < 0 ? url : undefined;
+  status.textContent = '';
+  return true;
 }
+
+function select(index) {
+  requested = (index + count) % count;
+  return displayPhoto(catalogue[requested], requested);
+}
+
+for (const [index, entry] of catalogue.entries()) {
+  const button = document.createElement('button');
+  button.className = 'thumb';
+  button.setAttribute('aria-label',entry.title + ' — ' + entry.location);
+  button.title = entry.title + ' — ' + entry.location;
+  const thumb = new Image();
+  thumb.alt = '';
+  thumb.src = entry.thumb || entry.url;
+  button.append(thumb);
+  button.onclick = () => select(index);
+  strip.append(button);
+}
+document.querySelector('#prev').onclick = () => select(requested - 1);
+document.querySelector('#next').onclick = () => select(requested + 1);
+const modes = [...document.querySelectorAll('.mobile-modes button')];
+modes.forEach((button, index) => {
+  button.onclick = () => {
+    modes.forEach((mode, i) => mode.setAttribute('aria-pressed',String(i === index)));
+    stages.forEach((stage, i) => stage.parentElement.classList.toggle('active',i === index));
+  };
+});
 const input = document.querySelector('#pick');
-document.querySelector('#choose').onclick=()=>input.click();
-let previous;
-input.onchange=async()=>{
- const file=input.files[0];
- if(!file)return;
- const url=URL.createObjectURL(file);
- try{
-   await displayPhoto(url,file.name);
-   if(previous)URL.revokeObjectURL(previous);
-   previous=url;
- }catch{
-   URL.revokeObjectURL(url);
-   document.querySelector('#status').textContent='This image could not be opened. Try a JPEG, PNG or WebP photograph.';
- }
+document.querySelector('#choose').onclick = () => input.click();
+input.onchange = async () => {
+  const file = input.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const shown = await displayPhoto({url,title:file.name,alt:file.name}, -1);
+  if (!shown) URL.revokeObjectURL(url);
+  input.value = '';
 };
-await displayPhoto('../../stained-glass-map-new/public/images/researched/donnybrook-st-rita.webp');
+await select(0);
 </script>
-</html>
+</body></html>

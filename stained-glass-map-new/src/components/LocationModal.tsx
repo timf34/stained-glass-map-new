@@ -2,6 +2,10 @@ import '../styles/LocationModal.css';
 import { useEffect, useRef, useState } from 'react';
 import PhotoCredit from './PhotoCredit';
 import type { Photo } from './PhotoCredit';
+import preparedLight from '../generated/window-light.json';
+
+const lighting: Record<string, { url: string; aspect: number; width: number; height: number; left: number; top: number }> = preparedLight;
+const modeKey = 'stained-glass-map.photo-mode';
 
 interface Window {
   title: string;
@@ -29,10 +33,20 @@ interface Props {
 
 export default function LocationModal({ location, artistNames, isOpen, onClose }: Props) {
   const [selected, setSelected] = useState<number | null>(null);
+  const [raysEnabled, setRaysEnabled] = useState(true);
+  useEffect(() => {
+    if (!isOpen) return;
+    try { setRaysEnabled(localStorage.getItem(modeKey) !== 'plain'); } catch { /* Storage is optional. */ }
+  }, [isOpen]);
+  function chooseMode(enabled: boolean) {
+    setRaysEnabled(enabled);
+    try { localStorage.setItem(modeKey, enabled ? 'rays' : 'plain'); } catch { /* Keep the choice for this viewer. */ }
+  }
   const dialog = useRef<HTMLDivElement>(null);
   const lightbox = useRef<HTMLDivElement>(null);
   const gallery = location?.windows.flatMap(window => window.images.map(photo => ({ window, photo }))) ?? [];
   const current = selected === null ? null : gallery[selected];
+  const effect = current && lighting[current.photo.url];
   const navigate = (step: number) => setSelected(index => index === null ? null : (index + step + gallery.length) % gallery.length);
 
   useEffect(() => { setSelected(null); }, [location?.name, isOpen]);
@@ -103,16 +117,29 @@ export default function LocationModal({ location, artistNames, isOpen, onClose }
       </div>
     </div>
     {current && <div className="lightbox" ref={lightbox} tabIndex={-1} role="dialog" aria-modal="true" aria-label={current.window.title} onClick={closeImage}>
-      <button className="lightbox-close" onClick={closeImage} aria-label="Close photograph">×</button>
+      <div className="lightbox-toolbar" onClick={event => event.stopPropagation()}>
+        {effect && <div className="photo-mode" role="group" aria-label="Photograph lighting">
+          <button type="button" aria-pressed={!raysEnabled} onClick={() => chooseMode(false)}>Plain image</button>
+          <button type="button" aria-pressed={raysEnabled} onClick={() => chooseMode(true)}>God rays</button>
+        </div>}
+        <button className="lightbox-close" onClick={closeImage} aria-label="Close photograph">×</button>
+      </div>
       {gallery.length > 1 && <>
         <button className="lightbox-nav lightbox-prev" aria-label="Previous photograph" onClick={event => { event.stopPropagation(); navigate(-1); }}>‹</button>
         <button className="lightbox-nav lightbox-next" aria-label="Next photograph" onClick={event => { event.stopPropagation(); navigate(1); }}>›</button>
       </>}
-      <div className="lightbox-content" onClick={event => event.stopPropagation()}>
-        <img src={current.photo.url} alt={current.photo.alt || current.window.title} className="lightbox-image"/>
-        <div className="lightbox-caption"><h4>{current.window.title}</h4><PhotoCredit photo={current.photo}/>
+      <div className="lightbox-content">
+        <div className={gallery.length > 1 ? 'lightbox-stage has-arrows' : 'lightbox-stage'}>
+          <div className="lightbox-picture" onClick={event => event.stopPropagation()} style={effect ? { width: `min(100%, ${effect.aspect * 76}cqh)` } : undefined}>
+            <img src={current.photo.url} alt={current.photo.alt || current.window.title} className="lightbox-image"/>
+            {effect && raysEnabled && <img key={effect.url} src={effect.url} alt="" aria-hidden="true" className="lightbox-rays"
+              onError={event => { event.currentTarget.hidden = true; }}
+              style={{ width: `${effect.width*100}%`, height: `${effect.height*100}%`, left: `${effect.left*100}%`, top: `${effect.top*100}%` }}/>}
+          </div>
+        </div>
+        <div className="lightbox-caption" onClick={event => event.stopPropagation()}><h4>{current.window.title}</h4><PhotoCredit photo={current.photo}/>
           {current.photo.original_url && <a className="original-photo" href={current.photo.original_url} target="_blank" rel="noopener noreferrer">Open full-resolution original ↗</a>}
-          <p className="lightbox-counter">{selected! + 1} / {gallery.length}</p>
+          {gallery.length > 1 && <p className="lightbox-counter">{selected! + 1} / {gallery.length}</p>}
         </div>
       </div>
     </div>}

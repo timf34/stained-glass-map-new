@@ -27,3 +27,7 @@ pnpm-debug.log*
 lerna-debug.log*
 .vercel
 .env*
+
+# Generated lightbox backgrounds and metadata
+public/window-light/
+src/generated/window-light.json
