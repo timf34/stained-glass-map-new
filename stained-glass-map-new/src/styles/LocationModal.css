@@ -152,23 +152,10 @@
 
         .modal-description {
           margin-bottom: var(--spacing-lg);
-          padding: var(--spacing-md) var(--spacing-lg);
-          background: rgba(255, 255, 255, 0.6);
-          border-left: 3px solid var(--color-ornament-gold);
-          border-radius: 0 8px 8px 0;
-          position: relative;
-        }
-
-        .modal-description::before {
-          content: '"';
-          position: absolute;
-          top: -10px;
-          left: var(--spacing-md);
-          font-size: 3rem;
-          color: var(--color-ornament-gold);
-          opacity: 0.3;
-          font-family: Georgia, serif;
-          line-height: 1;
+          padding: clamp(16px, 3vw, 24px);
+          background: rgba(255, 255, 255, 0.45);
+          border: 1px solid rgba(70, 60, 45, 0.10);
+          border-radius: 8px;
         }
 
         .modal-description p {
