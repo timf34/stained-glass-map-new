@@ -61,6 +61,8 @@
 
   /* Layout */
   --max-width: 1600px;
+  /* The map has a container gutter plus a second inset on its desktop grid. */
+  --map-content-inset: calc(var(--spacing-lg) + var(--spacing-md));
   --sidebar-width: 320px;
   --corner-size: 120px;
 
@@ -164,6 +166,19 @@ a:hover {
   top: 0;
   right: 0;
   transform: scaleX(-1);
+}
+
+/* Keep the upper knots entirely outside the map header's content. */
+body:has(.map-header) :is(.celtic-corner-top-left, .celtic-corner-top-right) {
+  --header-gutter: calc(max(0px, (100% - var(--max-width)) / 2) + var(--map-content-inset));
+  width: min(var(--corner-size), var(--header-gutter) - 12px);
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  body:has(.map-header) :is(.celtic-corner-top-left, .celtic-corner-top-right) {
+    display: none;
+  }
 }
 
 .celtic-corner-bottom-left {

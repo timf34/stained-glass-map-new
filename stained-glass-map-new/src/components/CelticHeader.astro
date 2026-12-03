@@ -1,48 +1,32 @@
----
-/**
- * Celtic Header Component
- *
- * Displays the ornamental title header with:
- * - Celtic header title SVG
- * - Navigation links
- * - "Add a Location" button
- */
----
+<header class="map-header">
+  <div class="header-inner">
+    <a href="/" class="header-title-link">
+      <h1 class="header-title">Stained Glass Map</h1>
+      <span class="header-subtitle">Discover Ireland, one window at a time</span>
+    </a>
 
-<header class="header">
-  <a href="/" class="header-title-link">
-    <h1 class="header-title">Stained Glass Map</h1>
-    <span class="header-subtitle">Discover Ireland, one window at a time</span>
-  </a>
-
-  <!-- Navigation -->
-  <nav class="header-nav">
-    <a href="/about" class="nav-link">About</a>
-    <a href="/artists" class="nav-link">Artists</a>
-
-  </nav>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="/about">About</a>
+      <a href="/artists">Artists</a>
+    </nav>
+  </div>
 </header>
 
 <style>
-  .header-subtitle { display: block; color: #736956; font-size: .75rem; margin-top: 4px; letter-spacing: .03em; }
-  @media (max-width: 600px) { .header-subtitle { display: none; } }
-  .header {
-    position: relative;
-    padding: var(--spacing-xs) var(--spacing-xl);
-    text-align: left;
+  .map-header {
     background: var(--color-parchment);
     border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+  }
+  .header-inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding: var(--spacing-xs) var(--map-content-inset);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
   }
-
-  .header-title-link {
-    text-decoration: none;
-    position: relative;
-    z-index: 2;
-  }
-
+  .header-title-link { text-decoration: none; }
   .header-title {
     margin: 0;
     font-family: var(--font-heading);
@@ -51,82 +35,34 @@
     color: #84631f;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    transition: color 0.2s ease;
   }
-
-  .header-title-link:hover .header-title {
-    color: var(--color-accent-brown);
+  .header-title-link:hover .header-title { color: var(--color-accent-brown); }
+  .header-subtitle {
+    display: block;
+    margin-top: 4px;
+    color: #736956;
+    font-size: .75rem;
+    letter-spacing: .03em;
   }
-
-  .header-nav {
-    position: static;
-    display: flex;
+  .header-nav { display: flex; align-items: center; gap: 32px; }
+  .header-nav a {
+    display: inline-flex;
     align-items: center;
-    gap: var(--spacing-sm);
-    z-index: 1000;
-  }
-
-  .nav-link {
-    padding: var(--spacing-xs) var(--spacing-md);
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 4px;
+    min-height: 44px;
     color: var(--color-text-primary);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: .9rem;
     font-weight: 500;
-    transition: all var(--transition-normal);
   }
+  .header-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-  .nav-link:hover {
-    color: var(--color-ornament-gold);
-  }
-
-  .nav-link-primary {
-    background: transparent;
-    border: 1px solid var(--color-ornament-gold);
-    color: var(--color-ornament-gold);
-  }
-
-  .nav-link-primary:hover {
-    background: var(--color-ornament-gold);
-    color: var(--color-card-bg);
-    border-color: var(--color-ornament-gold);
-    transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);
-  }
-
-  /* Mobile Responsive */
   @media (max-width: 768px) {
-    .header {
-      padding: 10px 16px;
-      justify-content: space-between;
-    }
-
-    .header-title {
-      font-size: 1.1rem;
-      letter-spacing: 0.05em;
-    }
-
-    .header-nav {
-      position: static;
-      gap: 8px;
-    }
-
-    .nav-link {
-      padding: 6px 10px;
-      font-size: 0.8rem;
-    }
-
-    .nav-link-primary {
-      padding: 6px 12px;
-    }
+    .header-inner { padding: 8px 16px; }
+    .header-title { font-size: 1.1rem; letter-spacing: .05em; }
+    .header-nav { gap: 16px; }
+    .header-nav a { font-size: .85rem; min-width: 44px; justify-content: center; }
   }
-
-  @media (max-width: 480px) {
-    .nav-link:not(.nav-link-primary) {
-      /* Hide "Artists" text on very small screens, keep button */
-      padding: 6px 8px;
-    }
+  @media (max-width: 600px) {
+    .header-subtitle { display: none; }
   }
 </style>
