@@ -14,5 +14,7 @@ windows:
     images:
       - url: /images/locations/the_happy_prince_peadar_lamb.jpg
         alt: The Happy Prince - Peadar Lamb
-      - url: /images/locations/the_happy_prince_peadar_lamb.jpg
-        alt: The Happy Prince - Peadar Lamb (high quality)
+      - url: /images/locations/the_happy_prince_peadar_lamb_upper_closeup.jpg
+        alt: The prince in red beneath a blue arch in The Happy Prince by Peadar Lamb
+      - url: /images/locations/the_happy_prince_peadar_lamb_lower_closeup.jpg
+        alt: Detail of the lower figures and arched windows in The Happy Prince by Peadar Lamb
