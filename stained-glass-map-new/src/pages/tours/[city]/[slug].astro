@@ -1,0 +1,25 @@
+---
+import ToursLayout from '../../../layouts/ToursLayout.astro';
+import TourWalk from '../../../components/TourWalk';
+import { tours, cityPath, tourPath } from '../../../data/tours';
+export function getStaticPaths() {
+  const paths = new Set<string>();
+  return tours.map(tour => {
+    const path = tourPath(tour);
+    if (paths.has(path)) throw new Error('Duplicate walk ' + path);
+    paths.add(path);
+    for (const legs of [tour.legs, tour.detour?.legs]) {
+      if (!legs) continue;
+      if (legs.length !== tour.stops.length - (legs === tour.legs ? 1 : 0) ||
+          legs.some(l => l.line.length < 2)) throw new Error('Invalid walking route ' + path);
+    }
+    return { params: { city: cityPath(tour.city).split('/').pop(), slug: tour.slug }, props: { tour } };
+  });
+}
+const { tour } = Astro.props;
+---
+<ToursLayout city={tour.city} tour={tour}>
+  <h1>{tour.title}</h1>
+  <p class="lead">{tour.intro}</p>
+  <TourWalk client:load tour={tour} token={import.meta.env.PUBLIC_MAPBOX_TOKEN} />
+</ToursLayout>

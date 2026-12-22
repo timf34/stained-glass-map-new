@@ -2,10 +2,11 @@
   <div class="header-inner">
     <a href="/" class="header-title-link">
       <h1 class="header-title">Stained Glass Map</h1>
-      <span class="header-subtitle">Discover Ireland, one window at a time</span>
+      <span class="header-subtitle">{Astro.url.pathname.startsWith('/tours') ? 'Discover a city, one window at a time' : 'Discover Ireland, one window at a time'}</span>
     </a>
 
     <nav class="header-nav" aria-label="Main navigation">
+      <a href="/tours" aria-current={Astro.url.pathname.startsWith("/tours") ? "page" : undefined}><span>Walking&nbsp;</span>Tours</a>
       <a href="/about">About</a>
       <a href="/artists">Artists</a>
     </nav>
@@ -54,7 +55,7 @@
     font-size: .9rem;
     font-weight: 500;
   }
-  .header-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .header-nav a[aria-current], .header-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
   @media (max-width: 768px) {
     .header-inner { padding: 8px 16px; }
@@ -63,6 +64,9 @@
     .header-nav a { font-size: .85rem; min-width: 44px; justify-content: center; }
   }
   @media (max-width: 600px) {
-    .header-subtitle { display: none; }
+    .header-subtitle, .header-nav span { display: none; }
+    .header-nav { gap: 8px; }
+    .header-title { font-size: clamp(.83rem, 4vw, 1.1rem); }
+    .header-inner { padding-inline: 10px; gap: 4px; }
   }
 </style>

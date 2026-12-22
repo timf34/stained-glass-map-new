@@ -1,0 +1,51 @@
+/* The home map locks both scroll containers on mobile. Tours are long pages. */
+html:has(.tours), body:has(.tours) { overflow: visible; height: auto; position: static; }
+.tours { max-width: 1190px; margin: auto; padding: 1.5rem 3rem 5rem; }
+.tours h1 { font-size: clamp(2.2rem,4.7vw,3.8rem); color:#453318; letter-spacing:-.03em; }
+.tours h2 { font-size: clamp(1.45rem,2.4vw,2rem); text-transform:none; letter-spacing:0; color:#453318; margin:.5rem 0; }
+.tours strong { color:#77571b; font-size:.8rem; letter-spacing:.07em; text-transform:uppercase; }
+.tours .lead { max-width: 720px; margin-bottom:2.1rem; font-size:1.08rem; line-height:1.7; }
+.tours a:not(.mapboxgl-ctrl a) { color:#704c0d; text-decoration:underline; text-underline-offset:3px; }
+.tours a:hover { text-decoration-thickness:2px; }
+.tours .tour-nav { display:flex; gap:1.4rem; align-items:center; flex-wrap:wrap; margin-bottom:2rem; }
+.tours .tour-nav a { font-size:.95rem; padding:.45rem 0; text-decoration:none; }
+.tours .tour-nav [aria-current] { border-bottom:2px solid #84631f; color:var(--color-text-primary); font-weight:600; }
+.picker { margin-left:auto; width:min(330px,100%); }
+.picker select { width:100%; padding:.7rem; font:inherit; font-size:.95rem; background:#fffaf1; color:#453318; border:1px solid #bca577; border-radius:6px; cursor:pointer; }
+.tour-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.7rem; }
+.tours a.walk-card { display:flex; flex-direction:column; color:inherit; text-decoration:none; overflow:hidden; background:#fffaf2; border:1px solid #dfcfb4; border-radius:12px; }
+.walk-card:hover { box-shadow:0 6px 24px #533e191a; }
+.walk-card img { width:100%; aspect-ratio:1.65; object-fit:cover; object-position:50% 36%; }
+.walk-card div { padding:1.5rem; display:flex; flex-direction:column; flex:1; }
+.walk-card span { margin-top:auto; color:#77571b; font-weight:600; }
+.walk-detail { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:6%; }
+.walk-detail aside { position:sticky; top:1rem; }
+.walk-detail aside p { font-size:.92rem; margin:.85rem 0 .4rem; }
+.walk-map { margin:.85rem 0; height:clamp(260px,48vh,540px); position:relative; border-radius:10px; overflow:hidden; background:#ece0cb; }
+.walk-map .map-canvas { position:absolute; inset:0; }
+.tours .stop-number { font:600 1rem var(--font-body); background:#812c40; color:white!important; width:34px; height:34px; border:2px solid white; box-shadow:0 1px 5px #27171238; border-radius:50%; display:inline-grid; place-items:center; flex:none; text-decoration:none!important; }
+.tours a.stop-number:hover { background:#312612; }
+.tours .optional { display:flex; gap:.6rem; align-items:center; padding:.15rem 0 .9rem; cursor:pointer; font-size:.94rem; }
+.optional input { width:18px; height:18px; accent-color:#812c40; }
+.tours a.directions { display:block; text-align:center; text-decoration:none; padding:.85rem; border-radius:7px; color:white; background:#573e1e; font-weight:600; }
+.tours a.directions:hover { background:#382712; }
+.tours article { padding-bottom:1.8rem; margin-bottom:1.8rem; border-bottom:1px solid #cfbc96; scroll-margin-top:1rem; }
+.tours article:target h2 { color:#812c40; }
+.tours article h2 { display:flex; gap:.7rem; align-items:center; }
+.tours article h2+p { font-size:.9rem; }
+.tours figure { margin-bottom:1rem; }
+.tours figure img { width:100%; height:clamp(240px,32vw,405px); display:block; object-fit:contain; background:#211b16; border-radius:8px; }
+.tours figcaption,.tours small,.attribution { color:#655946; font-size:.75rem; margin-top:.45rem; }
+.tours .related { display:flex; gap:1rem; flex-wrap:wrap; font-size:.9rem; }
+@media (max-width:780px) {
+  .tours { padding:1rem 5vw 3rem; }
+  .tours .tour-nav { gap:.7rem 1.2rem; margin-bottom:1.5rem; }
+  .picker { margin:0; width:100%; }
+  .picker select { font-size:1rem; }
+  .walk-detail, .tour-grid { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+  .walk-detail aside { position:static; }
+  .walk-card div { padding:1.1rem; }
+  .walk-map { height: min(83vw,380px); }
+  .tours .lead { font-size:1rem; margin-bottom:1.3rem; }
+  .tours figure img { height:min(86vw,410px); }
+}

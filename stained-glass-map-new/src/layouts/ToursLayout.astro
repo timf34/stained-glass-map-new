@@ -1,0 +1,38 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import CelticHeader from '../components/CelticHeader.astro';
+import { cities, tours, cityPath, tourPath, type Tour } from '../data/tours';
+import '../styles/tours.css';
+interface Props { city?: string; tour?: Tour }
+const { city, tour } = Astro.props;
+const title = tour ? tour.title + ' · ' + city : (city ? city + ' ' : '') + 'Walking Tours';
+---
+<BaseLayout title={title} description={tour?.intro ?? 'Explore stained glass on foot with mapped walks in Dublin and London.'}>
+  <CelticHeader />
+  <main class="tours">
+    <nav class="tour-nav" aria-label="Walking tours">
+      <a href="/tours" aria-current={!city ? 'page' : undefined}>All walks</a>
+      {cities.map(name => <a href={cityPath(name)} aria-current={city === name ? 'true' : undefined}>{name}</a>)}
+      <label class="picker">
+        <select aria-label="Choose a walking tour">
+          <option value="">Choose a walk…</option>
+          {cities.map(name =>
+            <optgroup label={name}>
+              {tours.filter(t => t.city === name).map(t =>
+                <option value={tourPath(t)} selected={tour && tourPath(t) === tourPath(tour)}>{t.title}</option>
+              )}
+            </optgroup>
+          )}
+        </select>
+      </label>
+    </nav>
+    <slot />
+  </main>
+</BaseLayout>
+<script>
+  const picker = document.querySelector<HTMLSelectElement>('.picker select');
+  picker?.addEventListener('change', () => { if (picker.value) location.assign(picker.value); });
+  window.addEventListener('pageshow', () => {
+    if (picker) picker.value = Array.from(picker.options).find(o => o.defaultSelected)?.value ?? '';
+  });
+</script>

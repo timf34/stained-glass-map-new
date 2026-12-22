@@ -1,0 +1,33 @@
+---
+import ToursLayout from '../../layouts/ToursLayout.astro';
+import { cities, cityPath, tours, tourPath, distance } from '../../data/tours';
+export function getStaticPaths() {
+  return [undefined, ...cities].map(city => ({
+    params: { city: city && cityPath(city).split('/').pop() }, props: { city }
+  }));
+}
+const { city } = Astro.props;
+const walks = tours.filter(tour => !city || city === tour.city);
+---
+<ToursLayout city={city}>
+  <h1>{city ? 'Walking tours in ' + city : 'Walking tours'}</h1>
+  <p class="lead">{city ? 'Choose a walk to see the route, photographs and visiting details.' : 'Follow the glass from a writer’s home to a café, or from a hidden chapel to a corner pub.'}</p>
+  <div class="tour-grid">
+    {walks.map(t =>
+      <a href={tourPath(t)} class="walk-card">
+        <img src={t.cover.url} alt={t.cover.alt}/>
+        <div>
+          <strong>{t.city} · {distance(t.legs)} · {t.duration}</strong>
+          <h2>{t.title}</h2>
+          <p>{t.intro}</p>
+          <span>{t.stops.length} stops &nbsp;·&nbsp; View walk →</span>
+        </div>
+      </a>
+    )}
+  </div>
+  <p class="attribution">
+    {walks.map(({cover: {credit}}) => credit &&
+      <Fragment>Photograph by <a href={credit.source}>{credit.author}</a> · resized · <a href={'https://creativecommons.org/licenses/by-sa/' + credit.licence + '/'}>CC BY-SA {credit.licence}</a></Fragment>
+    )}
+  </p>
+</ToursLayout>
