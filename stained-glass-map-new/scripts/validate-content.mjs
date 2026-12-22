@@ -11,7 +11,12 @@ for (const {file, data} of locations) {
   for (const window of data.windows) {
     windows++;
     assert(!window.artist || artists.has(window.artist), `${file}: unknown artist`);
+    assert(window.images?.length, `${file}: missing photo for ${window.title}`);
+    const seen = new Set();
     for (const image of window.images) {
+      assert(image.url && image.url !== '/images/photo-unavailable.svg', `${file}: missing photo for ${window.title}`);
+      assert(!seen.has(image.url), `${file}: duplicate photo for ${window.title}`);
+      seen.add(image.url);
       if (image.url.startsWith('/')) assert(fs.existsSync(`public${image.url}`), `${file}: missing ${image.url}`);
       if (image.url.startsWith('/images/researched/')) {
         creditedPhotos++;
