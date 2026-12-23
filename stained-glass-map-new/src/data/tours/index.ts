@@ -32,15 +32,22 @@ const chapel = commons('chapel', 'Three tall windows in the chancel of Fitzrovia
 export const tours: Tour[] = [
   {
     city: 'Dublin', slug: 'merrion-square-to-grafton-street', title: 'Merrion Square to Grafton Street',
-    intro: 'I used to take friends on this walk through Dublin. We’d start at Oscar Wilde’s childhood home, cross St Stephen’s Green and finish with coffee under the windows at Bewley’s.',
+    intro: 'I used to take friends on this walk through Dublin. We’d start at Oscar Wilde’s childhood home, stop in the National Gallery’s stained glass room, cross St Stephen’s Green and finish with coffee under the windows at Bewley’s.',
     tip: 'Try a Saturday at 11am. Oscar Wilde House has limited opening days and charges admission. Check its calendar before you set off.',
-    duration: '2–3 hours', cover: prince, legs: green,
+    duration: '2½–3½ hours', cover: prince, legs: green,
     stops: [
       {
         name: 'Oscar Wilde House', address: '1 Merrion Square North', photo: prince,
         text: 'Start at reception. Peadar Lamb’s The Happy Prince brings Wilde’s story of a gilded statue and a swallow back to the house where he grew up.',
         access: 'Ticketed house visit', visit: 'https://oscarwildehouse.com/about/',
         location: 'american-college-dublin', artist: ['peadar-lamb', 'Peadar Lamb']
+      },
+      {
+        name: 'National Gallery of Ireland', address: 'Merrion Square West',
+        text: 'Head to the stained glass room (Room 20) and look for another prince. Harry Clarke layered coloured glass in The Song of the Mad Prince. The panel pictured here is his Titania and Bottom, inspired by Shakespeare’s A Midsummer Night’s Dream.',
+        photo: { url: '/images/locations/titiana_and_bottom.jpg', alt: 'Titania and Bottom by Harry Clarke at the National Gallery of Ireland' },
+        access: 'Free admission · Room 20', visit: 'https://www.nationalgallery.ie/visit-us',
+        location: 'national-gallery-of-ireland', artist: ['harry-clarke', 'Harry Clarke']
       },
       {
         name: 'Stauntons on the Green', address: '83 St Stephen’s Green South',
