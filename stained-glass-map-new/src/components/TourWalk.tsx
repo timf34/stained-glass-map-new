@@ -116,10 +116,11 @@ export default function TourWalk({tour, token}: {tour: Tour; token?: string}) {
           <p>{address} · <a href={visit}>{access} ↗</a></p>
           {photo && <figure>
             <a href={photo.url}><img src={photo.url} alt={photo.alt} loading={i?'lazy':'eager'}/></a>
-            {photo.credit && <figcaption>Photo by <a href={photo.credit.source}>{photo.credit.author}</a> · resized · <a href={'https://creativecommons.org/licenses/by-sa/'+photo.credit.licence+'/'}>CC BY-SA {photo.credit.licence}</a></figcaption>}
+            {photo.credit && <figcaption>Photo by <a href={photo.credit.source}>{photo.credit.author}</a> · {photo.edit ?? 'resized'} · <a href={'https://creativecommons.org/licenses/by-sa/'+photo.credit.licence+'/'}>CC BY-SA {photo.credit.licence}</a></figcaption>}
           </figure>}
           <p>{text}</p>
           <div className="related">
+            {photo?.interiorUrl && <a href={photo.interiorUrl}>See the windows from inside ↗</a>}
             {location && <a href={'/?location='+location}>View on the map →</a>}
             {artist && <a href={'/artists/'+artist[0]}>{artist[1]} →</a>}
           </div>

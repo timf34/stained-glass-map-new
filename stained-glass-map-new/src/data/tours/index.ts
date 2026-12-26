@@ -4,7 +4,7 @@ import viaHotel from './fitzrovia-hotel.json';
 
 export type Leg = { metres: number; line: number[][] };
 export type Photo = {
-  url: string; alt: string;
+  url: string; alt: string; edit?: string; interiorUrl?: string;
   credit?: { author: string; source: string; licence: string };
 };
 export type Stop = {
@@ -80,8 +80,8 @@ export const tours: Tour[] = [
     stops: [
       {
         name: 'The Wheatsheaf', address: '25 Rathbone Place',
-        text: 'Look above the entrance for a sheaf of wheat in stained glass. Dylan Thomas and George Orwell both drank here. You can see the window from the pavement.',
-        photo: commons('wheat', 'The timbered front of The Wheatsheaf on Rathbone Place', 'N Chadwick', 'The Wheatsheaf - geograph.org.uk - 6466360.jpg'),
+        text: 'Look above the entrance for a sheaf of wheat in stained glass. Dylan Thomas and George Orwell both drank here. You can see the window from the pavement. Inside, look for the castle in the armorial glass pictured here.',
+        photo: commons('wheat-glass', 'A castle and sheaves of wheat in a stained-glass roundel inside The Wheatsheaf', 'themostinept', 'The Wheatsheaf, Fitzrovia - 18th September 2025.jpg', '4.0'),
         access: 'Street view', visit: 'https://www.londonpubsgroup.camra.org.uk/viewnode.php?id=169411'
       },
       {
@@ -99,14 +99,18 @@ export const tours: Tour[] = [
       {
         name: 'The Champion', address: '12–13 Wells Street',
         text: 'Take a seat inside and find W. G. Grace among the portraits. Ann Sotheran’s stained glass looks at home in this Victorian pub, but the cricketer’s window dates from the 1990s.',
-        photo: commons('champion', 'The Champion on the corner of Wells Street and Eastcastle Street', 'Mike Quinn',
-          'The Champion, Wells Street - Eastcastle Street, W1 - geograph.org.uk - 1529223.jpg'),
+        photo: {
+          ...commons('champion-glass', 'Three of Ann Sotheran’s stained-glass portraits seen from outside The Champion', 'Ewan-M', 'Champion, Fitzrovia, W1.jpg', '4.0'),
+          edit: 'cropped and brightened',
+          interiorUrl: 'https://alondoninheritance.com/londonpubs/the-champion-pub-and-oxford-market/'
+        },
         access: 'Pub · from noon', visit: 'https://camra.org.uk/pubs/champion-london-129228'
       }
     ],
     detour: {
       index: 2, legs: viaHotel, stop: {
         name: 'Sanderson London', address: '50 Berners Street',
+        photo: commons('piper', 'John Piper’s multicoloured stained-glass screen behind the stairs at Sanderson London', 'Ojwelch', 'Sanderson Hotel Stained Glass Screen - John Piper.jpg', '4.0'),
         text: 'Ask reception about John Piper’s glass behind the Billiard Room stairs. Curtains and private events can prevent a view. The hotel’s room guide has a photograph if you can’t get inside.',
         access: 'Hotel · access unconfirmed', visit: 'https://morgansoriginals.com/sanderson/meetings-and-workshops/'
       }
